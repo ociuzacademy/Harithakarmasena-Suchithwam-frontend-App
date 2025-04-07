@@ -53,12 +53,11 @@ class _EmployeeHistoryViewState extends State<EmployeeHistoryView> {
     }
   }
 
-  Future<void> postDetails(
-      String status, int id, String? cashStatus, String? paymentStatus) async {
+  Future<void> postDetails(String status, int id, String? cashStatus) async {
     try {
       print("Updating waste submission...");
       print(cashStatus);
-      print('paymanet ==================$paymentStatus');
+      //print('paymanet ==================$paymentStatus');
       final url = Uri.parse(
           'https://417sptdw-8001.inc1.devtunnels.ms/employeeapp/waste-submission/update/${id.toString()}/');
       print(url);
@@ -125,33 +124,33 @@ class _EmployeeHistoryViewState extends State<EmployeeHistoryView> {
     }
   }
 
-  // void _confirmReject(int id, String? cashStatus) {
-  //   if (cashStatus == "Unpaid") {
-  //     showDialog(
-  //       context: context,
-  //       builder: (context) => AlertDialog(
-  //         title: const Text("Warning"),
-  //         content: const Text(
-  //             "This payment is unpaid. Are you sure you want to reject it?"),
-  //         actions: [
-  //           TextButton(
-  //             onPressed: () => Navigator.pop(context),
-  //             child: const Text("Cancel"),
-  //           ),
-  //           TextButton(
-  //             onPressed: () {
-  //               Navigator.pop(context); // Close dialog
-  //               postDetails('rejected', id, cashStatus);
-  //             },
-  //             child: const Text("Yes, Reject"),
-  //           ),
-  //         ],
-  //       ),
-  //     );
-  //   } else {
-  //     postDetails('rejected', id, cashStatus);
-  //   }
-  // }
+  void _confirmReject(int id, String? cashStatus) {
+    if (cashStatus == "Unpaid") {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text("Warning"),
+          content: const Text(
+              "This payment is unpaid. Are you sure you want to reject it?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // Close dialog
+                postDetails('rejected', id, cashStatus);
+              },
+              child: const Text("Yes, Reject"),
+            ),
+          ],
+        ),
+      );
+    } else {
+      postDetails('rejected', id, cashStatus);
+    }
+  }
 
   // @override
   @override
@@ -333,24 +332,25 @@ class _EmployeeHistoryViewState extends State<EmployeeHistoryView> {
                                   ElevatedButton(
                                     onPressed: () {
                                       postDetails(
-                                          'completed',
-                                          employee.id,
-                                          employee.cashStatus,
-                                          employee.paymentStatus);
+                                        'completed',
+                                        employee.id,
+                                        employee.cashStatus,
+                                        // employee.paymentStatus
+                                      );
                                     },
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.green),
                                     child: const Text("Completed"),
                                   ),
-                                  // ElevatedButton(
-                                  //   onPressed: () {
-                                  //     _confirmReject(
-                                  //         employee.id, employee.cashStatus);
-                                  //   },
-                                  //   style: ElevatedButton.styleFrom(
-                                  //       backgroundColor: Colors.red),
-                                  //   child: const Text("Rejected"),
-                                  // ),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      _confirmReject(
+                                          employee.id, employee.cashStatus);
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red),
+                                    child: const Text("Rejected"),
+                                  ),
                                 ],
                               ),
                             ],

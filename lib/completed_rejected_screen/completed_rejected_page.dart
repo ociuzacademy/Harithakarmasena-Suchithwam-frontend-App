@@ -92,9 +92,9 @@ Future<void> fetchRejectedSubmissions() async {
               "date": item["date"],
               "time": item["time"],
               "status": item["status"],
-              "description": item["description"] ?? "No description",
+             // "description": item["description"] ?? "No description",
               "categories": item["category_names"].join(", "), 
-              "total_price": item["total_price"]
+             // "total_price": item["total_price"]
             };
           }).toList();
         });
