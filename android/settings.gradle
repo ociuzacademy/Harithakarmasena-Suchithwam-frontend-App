@@ -1,3 +1,5 @@
+// android/settings.gradle
+
 pluginManagement {
     def flutterSdkPath = {
         def properties = new Properties()
@@ -18,8 +20,9 @@ pluginManagement {
 
 plugins {
     id "dev.flutter.flutter-plugin-loader" version "1.0.0"
-    id "com.android.application" version "8.1.0" apply false
-    id "org.jetbrains.kotlin.android" version "1.8.22" apply false
+    // THIS IS THE PROBLEM LINE - it's overriding the AGP version!
+    id "com.android.application" version "8.6.0" apply false // <--- CHANGE THIS TO 8.6.0
+    id "org.jetbrains.kotlin.android" version "1.8.22" apply false // Keep this, matches your kotlin_version
 }
 
 include ":app"

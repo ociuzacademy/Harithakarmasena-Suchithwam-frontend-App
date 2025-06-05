@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:suchithvam_app/object_detection/screens/object_detection_screen.dart';
 
 import '../completed_rejected_screen/completed_rejected_page.dart';
 //import '../compliant/complaint.dart';
@@ -8,7 +9,7 @@ import '../user_authentication/login/login_view/login_page.dart';
 
 // ignore: must_be_immutable
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.emploId});
+  const  HomePage({super.key, required this.emploId});
   final String emploId;
   @override
   State<HomePage> createState() => _HomePageState();
@@ -117,6 +118,17 @@ class _HomePageState extends State<HomePage> {
                       return EmployeeProfilePage(
                         employeeId: emploId.toString(),
                       );
+                    },
+                  ));
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.person),
+                title: const Text('Object Detection'),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(
+                    builder: (context) {
+                      return ObjectDetectionScreen();
                     },
                   ));
                 },
