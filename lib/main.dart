@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'emplo_prof_mang/bloc/emplo_prof_bloc.dart';
 import 'emplo_view_wasdetails/bloc/emplo_view_wasdetails_bloc.dart';
