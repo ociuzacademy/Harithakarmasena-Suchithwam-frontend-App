@@ -1,0 +1,2 @@
+C:/Users/Divya/Documents/Flutter Projects/haritha_karma_sena_app/android/app/.cxx/Debug/4li52274/x86/CMakeFiles/edit_cache.dir
+C:/Users/Divya/Documents/Flutter Projects/haritha_karma_sena_app/android/app/.cxx/Debug/4li52274/x86/CMakeFiles/rebuild_cache.dir
